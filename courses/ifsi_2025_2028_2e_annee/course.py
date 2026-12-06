@@ -1,0 +1,1 @@
+COURSE_PATH = "/course/view.php?id=2857"
