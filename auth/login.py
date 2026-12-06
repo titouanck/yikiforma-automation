@@ -1,4 +1,5 @@
 from config import BASE_URL
+from playwright_helpers import appears_within
 
 LOGIN_PATH = "/login"
 LOGOUT_PATH = LOGIN_PATH + "/logout"
@@ -10,15 +11,7 @@ LOGIN_BUTTON_ID = "loginbtn"
 
 def logged_in(page, timeout=None):
     logout_link = page.locator(f".{LOGININFO_FIELD_CLASS} a[href*=\"{LOGOUT_PATH}\"]")
-
-    if timeout is None:
-        return logout_link.count() > 0
-    else:
-        try:
-            logout_link.first.wait_for(state="attached", timeout=timeout)
-        except Exception as error:
-            print(f"{type(error).__name__}: {error}")
-        return True
+    return appears_within(logout_link.first, timeout=timeout)
 
 
 def login(page, username, password):

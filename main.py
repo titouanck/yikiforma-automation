@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 
 from auth.login import login
 from courses.list_courses import list_courses
+from edt.edt import download_all_edt
 
 load_dotenv()
 YIKIFORMA_USERNAME = getenv("YIKIFORMA_USERNAME")
@@ -22,8 +23,9 @@ def main():
         browser = playwright.chromium.launch(headless=False)
         page = browser.new_page()
         if not login(page, YIKIFORMA_USERNAME, YIKIFORMA_PASSWORD):
+            input("Appuie sur entrée pour fermer Chromium.")
             return 1
-        list_courses(page)
+        download_all_edt(page)
         input("Appuie sur entrée pour fermer Chromium.")
 
 if __name__ == "__main__":
