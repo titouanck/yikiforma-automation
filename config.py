@@ -1,1 +1,1 @@
-BASE_URL = "https://www.yikiforma.fr"
+BASE_URL = "https://yikiforma.fr"
